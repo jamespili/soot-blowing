@@ -817,12 +817,147 @@
   }
 
   /* ====== RESPONSIVE ====== */
-  @media (max-width: 700px) {
-    .gravestones-grid { grid-template-columns: repeat(2, 1fr); }
-    .form-row { grid-template-columns: 1fr 1fr; }
-    .btn-bury { grid-column: 1/-1; }
+
+  /* ── Tablet (≤ 768px) ── */
+  @media (max-width: 768px) {
+    .page-wrapper { padding: 14px 12px 60px; }
+
+    /* Header */
+    .header { gap: 12px; }
+    .title-block h1 { font-size: 32px; }
+    .title-block .skull { font-size: 26px; }
+    .title-block .subtitle { font-size: 12px; }
+    .count-box { padding: 10px 16px; }
+    .count-box .number { font-size: 38px; }
+
+    /* Form */
+    .form-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    /* name + cause each span full width; price+days side by side; button full */
+    .form-row .form-group:nth-child(1) { grid-column: 1 / -1; }
+    .form-row .form-group:nth-child(4) { grid-column: 1 / -1; }
+    .btn-bury { grid-column: 1 / -1; height: 48px; flex-direction: row; gap: 6px; }
+
+    /* Gravestones */
+    .gravestones-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 14px 6px;
+    }
+
+    /* Bottom panels */
     .bottom-panels { grid-template-columns: 1fr; }
-    .title-block h1 { font-size: 28px; }
+
+    /* Gate hidden on tablet to avoid overlap */
+    .gate-container { display: none; }
+
+    /* Moon smaller */
+    .moon { width: 70px; height: 70px; top: 20px; }
+  }
+
+  /* ── Mobile (≤ 480px) ── */
+  @media (max-width: 480px) {
+    .page-wrapper { padding: 10px 10px 80px; }
+
+    /* Header stacked */
+    .header {
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .title-block h1 { font-size: 24px; letter-spacing: 1px; }
+    .title-block .skull { font-size: 20px; }
+    .title-block .subtitle { font-size: 11px; margin-top: 3px; }
+    .count-box { padding: 8px 12px; flex-shrink: 0; }
+    .count-box .number { font-size: 30px; }
+    .count-box .unit { font-size: 13px; }
+    .count-box::before { font-size: 18px; top: -13px; }
+
+    /* Form */
+    .form-panel { padding: 14px 12px; margin-bottom: 18px; }
+    .form-title { font-size: 14px; margin-bottom: 10px; }
+    .form-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-row .form-group:nth-child(1) { grid-column: 1 / -1; }
+    .form-row .form-group:nth-child(4) { grid-column: 1 / -1; }
+    .form-group label { font-size: 10px; }
+    .form-group input { font-size: 13px; padding: 7px 8px; }
+    .btn-bury {
+      grid-column: 1 / -1;
+      height: 44px;
+      flex-direction: row;
+      gap: 6px;
+      font-size: 15px;
+    }
+    .btn-bury .cross { font-size: 18px; }
+    .form-hint { font-size: 10px; }
+
+    /* Gravestones — 2 columns on small mobile */
+    .gravestones-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 10px 4px;
+    }
+
+    /* Shrink gravestone to fit 2-col layout */
+    .stone-body {
+      width: 110px;
+      min-height: 100px;
+      padding: 10px 6px 6px;
+    }
+    .stone-name { font-size: 13px; }
+    .stone-icon { font-size: 26px; }
+    .stone-age { font-size: 11px; }
+    .stone-cross { width: 12px; height: 22px; }
+    .stone-cross::before { top: 6px; left: -8px; width: 28px; height: 8px; }
+    .stone-base { width: 120px; height: 11px; }
+    .ground-strip { width: 128px; height: 14px; }
+    .skull-row { font-size: 11px; gap: 4px; margin-top: 4px; }
+    .add-grave .stone-body { width: 110px; min-height: 100px; }
+
+    /* Obituary panel */
+    .obituary-panel { padding: 18px 14px; }
+    .obit-header { font-size: 16px; }
+    .obit-icon-frame { width: 70px; height: 70px; font-size: 34px; }
+    .obit-name { font-size: 22px; }
+    .obit-age { font-size: 13px; margin-bottom: 10px; }
+    .obit-price { font-size: 16px; }
+    .obit-cause { font-size: 13px; }
+
+    /* Share panel */
+    .share-panel { padding: 14px; gap: 10px; }
+    .share-title { font-size: 16px; }
+    .share-preview { min-height: 120px; }
+    .share-buttons { gap: 6px; }
+    .btn-share { font-size: 12px; padding: 9px 4px; }
+
+    /* Bottom panels stacked */
+    .bottom-panels { gap: 14px; margin-top: 18px; }
+
+    /* Modal */
+    .modal-box { padding: 18px 16px; }
+    .modal-title { font-size: 16px; }
+
+    /* Trees hidden on very small to avoid clutter */
+    .trees-bg { height: 120px; }
+    .moon { width: 55px; height: 55px; top: 12px; }
+
+    /* Footer */
+    .footer { font-size: 11px; padding: 14px 10px; }
+    .footer span[style*="float:right"] { display: none; }
+  }
+
+  /* ── Very small (≤ 360px) ── */
+  @media (max-width: 360px) {
+    .title-block h1 { font-size: 20px; }
+    .stone-body { width: 96px; }
+    .stone-base { width: 106px; }
+    .ground-strip { width: 114px; }
+    .add-grave .stone-body { width: 96px; }
+    .gravestones-grid { gap: 8px; }
+    .btn-share { font-size: 11px; padding: 8px 2px; }
   }
 
   /* Context menu */
@@ -852,7 +987,52 @@
   .ctx-item.danger { color: #ff7070; }
   .ctx-item.danger:hover { background: rgba(200,50,50,0.2); }
 
-  /* Glow pulse on selected */
+  /* ====== MOBILE ACTION SHEET ====== */
+  .action-sheet-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1500;
+    display: flex;
+    align-items: flex-end;
+    animation: fadeIn 0.2s;
+  }
+  .action-sheet-overlay.hidden { display: none; }
+
+  .action-sheet {
+    width: 100%;
+    background: rgba(14,14,34,0.98);
+    border-top: 2px solid var(--stone-mid);
+    border-radius: 16px 16px 0 0;
+    padding: 10px 0 env(safe-area-inset-bottom, 16px);
+    animation: slideUp 0.25s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .as-handle {
+    width: 40px; height: 4px;
+    background: #3a3a5a;
+    border-radius: 2px;
+    margin: 0 auto 12px;
+  }
+
+  .as-item {
+    padding: 16px 24px;
+    font-size: 16px;
+    color: var(--white);
+    font-family: 'ZCOOL KuaiLe', cursive;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .as-item:active { background: rgba(255,255,255,0.08); }
+  .as-item.danger { color: #ff7070; }
+  .as-item.cancel { color: #8080a0; border-top: 6px solid rgba(0,0,0,0.3); border-bottom: none; margin-top: 4px; justify-content: center; }
+
   @keyframes glow-pulse {
     0%, 100% { box-shadow: 0 0 15px 4px rgba(200,180,80,0.4); }
     50% { box-shadow: 0 0 25px 8px rgba(200,180,80,0.7); }
@@ -886,6 +1066,16 @@
 <div class="context-menu hidden" id="contextMenu">
   <div class="ctx-item" id="ctxView">📜 查看讣告</div>
   <div class="ctx-item danger" id="ctxDelete">🗑️ 挖出来（删除）</div>
+</div>
+
+<!-- Mobile action sheet (long-press on gravestone) -->
+<div class="action-sheet-overlay hidden" id="actionSheet">
+  <div class="action-sheet">
+    <div class="as-handle"></div>
+    <div class="as-item" id="asView">📜 查看讣告</div>
+    <div class="as-item danger" id="asDelete">🗑️ 挖出来（删除）</div>
+    <div class="as-item cancel" id="asCancel">取消</div>
+  </div>
 </div>
 
 <!-- Delete confirm modal -->
@@ -1008,7 +1198,7 @@
 </div>
 
 <div class="footer">
-  © 2024 吃灰物品墓园 | 本网站不鼓励消费，只鼓励记忆性和反思
+  © 2026 吃灰物品墓园 | 本网站不鼓励消费，只鼓励记忆性和反思
   <span style="float:right">💀</span>
 </div>
 
@@ -1344,6 +1534,39 @@ async function refreshEpitaph() {
   document.getElementById('obitEpitaph').textContent = epitaphs[epitaphIndex % epitaphs.length];
   document.getElementById('sharePreview').innerHTML = `<span style="color:#8a7a5a;font-family:'Noto Serif SC',serif;font-size:13px">点击下方按钮生成讣告图片</span>`;
 }
+
+// =====================
+// MOBILE LONG-PRESS
+// =====================
+let longPressTimer = null;
+let longPressId = null;
+
+document.addEventListener('touchstart', (e) => {
+  const stone = e.target.closest('[data-id]');
+  if (!stone) return;
+  longPressId = stone.dataset.id;
+  longPressTimer = setTimeout(() => {
+    pendingDeleteId = longPressId;
+    selectItem(longPressId);
+    document.getElementById('actionSheet').classList.remove('hidden');
+  }, 500);
+}, { passive: true });
+
+document.addEventListener('touchend', () => { clearTimeout(longPressTimer); }, { passive: true });
+document.addEventListener('touchmove', () => { clearTimeout(longPressTimer); }, { passive: true });
+
+document.getElementById('asView').addEventListener('click', () => {
+  document.getElementById('actionSheet').classList.add('hidden');
+  document.getElementById('obituaryPanel').scrollIntoView({ behavior: 'smooth' });
+});
+document.getElementById('asDelete').addEventListener('click', () => {
+  document.getElementById('actionSheet').classList.add('hidden');
+  document.getElementById('deleteModal').classList.remove('hidden');
+});
+document.getElementById('asCancel').addEventListener('click', () => {
+  document.getElementById('actionSheet').classList.add('hidden');
+  pendingDeleteId = null;
+});
 
 // =====================
 // FORM KEYBOARD
